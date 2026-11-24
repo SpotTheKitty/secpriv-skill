@@ -15,7 +15,11 @@ Contributions welcome: new test cases, new categories, alias-table additions, su
 2. If you change `SKILL.md`, also bump the benchmark and verify the headline metrics haven't regressed. The methodology is the artifact under test — silent changes will produce ungeneralizable results.
 3. If you add new test cases, place them under `experiment/test_cases/<surface>/` with a corresponding entry in `experiment/ground_truth.json` (category, line, severity, and the `holdout` flag).
 4. If you add a new canonical category, update: (a) `SKILL.md` Phase 3 description, (b) `experiment/runner/aliases.json` if the model is likely to emit sub-category names, (c) `experiment/category_sources.md` with the public ranking / regulatory basis that justifies the category.
-5. Run `python3 experiment/runner/evaluate.py --config secpriv_sonnet --max-cases 10` as a smoke test before submitting.
+5. Run the offline checks from the repository root:
+   `python3 -m unittest discover -s experiment/runner -p test_offline.py -v`.
+   These exercise parsing and scoring without model calls or benchmark execution.
+   Run `python3 experiment/runner/evaluate.py --config secpriv_sonnet --max-cases 10`
+   separately when the Claude CLI, credentials, and evaluation budget are available.
 6. Open a pull request against `main` with a clear description of the change and the threat model it addresses.
 
 ## Contributor License Agreement (CLA)
